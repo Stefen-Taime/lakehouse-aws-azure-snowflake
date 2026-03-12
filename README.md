@@ -1,7 +1,6 @@
 # Vitrex Canada — POC Data Lake Migration
 
 **Stack** : Dual-cloud ADF Azure + AWS Glue + Apache Iceberg + Snowflake
-**Contrat** : 12+ mois via Nexum | **Version** : 1.0 | **Date** : Mars 2026
 
 ---
 
