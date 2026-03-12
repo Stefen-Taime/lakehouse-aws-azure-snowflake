@@ -1,0 +1,101 @@
+# Scenarios de simulation — calibrés PRD Vitrex Canada
+# Utilisé par le Go Simulator et le Python Generator
+
+defaults:
+  base_jobs_per_centre_per_day: 10
+  active_centres: 50  # sous-ensemble des 325+ pour le POC
+  emission_interval_minutes: 15
+
+seasons:
+  SPRING:
+    months: [3, 4]
+    multiplier: 1.4
+  SUMMER:
+    months: [6, 7, 8]
+    multiplier: 0.9
+  AUTUMN:
+    months: [9, 10]
+    multiplier: 1.2
+  WINTER:
+    months: [11, 12, 1, 2]
+    multiplier: 1.1
+
+scenarios:
+  # Temporels
+  - name: T-01_pic_printanier
+    description: "Degel mars-avril — volume x1.4"
+    multiplier: 1.4
+    season: SPRING
+
+  - name: T-02_tempete_grele
+    description: "Pic soudain ON/QC — volume x3 sur 48h"
+    multiplier: 3.0
+    duration_hours: 48
+    provinces: [ON, QC]
+
+  - name: T-03_nuit_calme
+    description: "Volume minimal dimanche soir"
+    multiplier: 0.2
+    day: SUNDAY
+
+  - name: T-04_lundi_post_tempete
+    description: "Backlog accumule le week-end"
+    multiplier: 2.5
+    day: MONDAY
+
+  # Metier
+  - name: M-06_adas_recalibration
+    description: "Remplacement windshield Tesla/BMW avec recalibration"
+    adas_required: true
+    min_amount: 900
+
+  # Fraude
+  - name: F-01_claims_multiples
+    description: "Meme customer_id, 3 claims en 30 jours"
+    fraud_flag: true
+    claims_per_customer: 3
+    window_days: 30
+
+distributions:
+  brands:
+    QUICK_GLASS: 0.40
+    CLEARVIEW: 0.30
+    PRIMEAUTO_GLASS: 0.20
+    NOVEX: 0.10
+
+  provinces:
+    ON: 0.38
+    QC: 0.23
+    BC: 0.13
+    AB: 0.12
+    MB: 0.04
+    SK: 0.03
+    NS: 0.03
+    NB: 0.01
+    NL: 0.02
+    PE: 0.01
+
+  glass_type:
+    WINDSHIELD: 0.65
+    SIDE_WINDOW: 0.18
+    REAR_WINDOW: 0.12
+    SUNROOF: 0.05
+
+  service_type:
+    REPAIR: 0.30
+    REPLACE: 0.70
+
+  payment_type:
+    INSURANCE: 0.65
+    CASH: 0.25
+    CORPORATE: 0.10
+
+  insurers:
+    INTACT: 0.25
+    TD_INSURANCE: 0.18
+    DESJARDINS: 0.15
+    BELAIRDIRECT: 0.10
+    COOPERATORS: 0.08
+    AVIVA: 0.07
+    RSA: 0.05
+    AUTRES: 0.12

@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fact_claims
+    description: "Fact table — insurance claims lifecycle"
+    columns:
+      - name: claim_id
+        tests:
+          - unique
+          - not_null
+      - name: insurer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_insurer')
+              field: insurer_code
+      - name: status_final
+        tests:
+          - accepted_values:
+              values: ['OPEN', 'APPROVED', 'COMPLETED', 'INVOICE_SUBMITTED', 'SETTLED', 'REJECTED', 'DISPUTED']
+      - name: claim_amount_cad
+        tests:
+          - not_null
+
+  - name: dim_insurer
+    description: "Insurer dimension — tier classification and billing info"
+    columns:
+      - name: insurer_code
+        tests:
+          - unique
+          - not_null
+      - name: tier
+        tests:
+          - accepted_values:
+              values: ['PREFERRED', 'STANDARD', 'OCCASIONAL']

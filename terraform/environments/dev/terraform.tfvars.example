@@ -1,0 +1,15 @@
+# Copy this file to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars — it's in .gitignore
+
+# Snowflake
+snowflake_account  = "your-account.ca-central-1.aws"
+snowflake_user     = "your-user"
+snowflake_password = "your-password"
+
+# Snowflake storage integration (populate after first apply via DESCRIBE INTEGRATION)
+# snowflake_storage_aws_iam_user_arn = "arn:aws:iam::123456789012:user/xxxx-s"
+# snowflake_storage_aws_external_id  = "xxx_SFCRole=..."
+
+# EKS / Helm
+dagster_postgresql_password = "change-me"
+metabase_setup_token        = "change-me"

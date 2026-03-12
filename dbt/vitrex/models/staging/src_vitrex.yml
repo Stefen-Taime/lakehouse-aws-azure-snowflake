@@ -1,0 +1,43 @@
+version: 2
+
+sources:
+  - name: raw
+    database: VITREX_POC_DEV
+    schema: RAW
+    tables:
+      - name: RAW_SERVICE_ORDERS
+        description: "Raw service orders ingested via Snowpipe from S3 Analytics"
+        columns:
+          - name: WORK_ORDER_ID
+            tests:
+              - not_null
+              - unique
+          - name: STATUS
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'ESCALATED']
+          - name: PROVINCE
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['QC', 'ON', 'BC', 'AB', 'MB', 'SK', 'NS', 'NB', 'NL', 'PE']
+          - name: AMOUNT_CHARGED_CAD
+            tests:
+              - not_null
+
+      - name: RAW_CLAIMS
+        description: "Raw insurance claims ingested via Snowpipe from S3 Analytics"
+        columns:
+          - name: CLAIM_ID
+            tests:
+              - not_null
+              - unique
+          - name: STATUS
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['OPEN', 'APPROVED', 'COMPLETED', 'INVOICE_SUBMITTED', 'SETTLED', 'REJECTED', 'DISPUTED']
+          - name: INSURER_CODE
+            tests:
+              - not_null

@@ -1,0 +1,19 @@
+Collecting azure-storage-blob
+  Downloading azure_storage_blob-12.28.0-py3-none-any.whl.metadata (26 kB)
+Collecting azure-core>=1.30.0 (from azure-storage-blob)
+  Downloading azure_core-1.38.2-py3-none-any.whl.metadata (48 kB)
+Requirement already satisfied: cryptography>=2.1.4 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from azure-storage-blob) (46.0.5)
+Requirement already satisfied: typing-extensions>=4.6.0 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from azure-storage-blob) (4.15.0)
+Requirement already satisfied: isodate>=0.6.1 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from azure-storage-blob) (0.7.2)
+Requirement already satisfied: requests>=2.21.0 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from azure-core>=1.30.0->azure-storage-blob) (2.32.5)
+Requirement already satisfied: cffi>=2.0.0 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from cryptography>=2.1.4->azure-storage-blob) (2.0.0)
+Requirement already satisfied: pycparser in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=2.1.4->azure-storage-blob) (3.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from requests>=2.21.0->azure-core>=1.30.0->azure-storage-blob) (3.4.3)
+Requirement already satisfied: idna<4,>=2.5 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from requests>=2.21.0->azure-core>=1.30.0->azure-storage-blob) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from requests>=2.21.0->azure-core>=1.30.0->azure-storage-blob) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from requests>=2.21.0->azure-core>=1.30.0->azure-storage-blob) (2025.1.31)
+Downloading azure_storage_blob-12.28.0-py3-none-any.whl (431 kB)
+Downloading azure_core-1.38.2-py3-none-any.whl (217 kB)
+Installing collected packages: azure-core, azure-storage-blob
+
+Successfully installed azure-core-1.38.2 azure-storage-blob-12.28.0

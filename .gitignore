@@ -1,0 +1,50 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+
+# Environment
+.env
+.env.local
+
+# Go
+simulator/bin/
+simulator/vendor/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# dbt
+dbt/vitrex/target/
+dbt/vitrex/dbt_packages/
+dbt/vitrex/logs/
+
+# Dagster
+dagster/storage/
+dagster/logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials — NEVER commit
+*.pem
+*.key
+credentials.json
+service-account.json

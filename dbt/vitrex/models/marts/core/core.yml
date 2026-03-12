@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fact_service_orders
+    description: "Fact table — all service orders (repairs and replacements)"
+    columns:
+      - name: work_order_id
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        tests:
+          - not_null
+      - name: centre_key
+        tests:
+          - not_null
+      - name: glass_type
+        tests:
+          - accepted_values:
+              values: ['WINDSHIELD', 'SIDE_WINDOW', 'REAR_WINDOW', 'SUNROOF']
+      - name: service_type
+        tests:
+          - accepted_values:
+              values: ['REPAIR', 'REPLACE']
+      - name: status_final
+        tests:
+          - accepted_values:
+              values: ['SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'ESCALATED']
+      - name: amount_charged_cad
+        tests:
+          - not_null
+
+  - name: dim_date
+    description: "Date dimension — Canadian calendar with holidays and seasons"
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_service_centre
+    description: "Service centre dimension — brands and locations"
+    columns:
+      - name: centre_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_technician
+    description: "Technician dimension"
+    columns:
+      - name: technician_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_vehicle
+    description: "Vehicle dimension — make, model, ADAS"
+    columns:
+      - name: vehicle_key
+        tests:
+          - unique
+          - not_null
